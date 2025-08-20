@@ -1,0 +1,31 @@
+import { UserInputContext } from '@/app/_context/UserInputContext'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
+import React, { useContext } from 'react'
+
+function TopicDescription() {
+  const {userCourseInput,setUserCourseInput} =useContext(UserInputContext)
+  const handleInputChange=(fieldName,value)=>{
+      setUserCourseInput(prev=>({
+        ...prev,
+        [fieldName]:value
+      }))
+  }
+  return (
+    <div className='mx-20 lg:mx-44'>
+        {/*Input Topic */}
+        <div className='font-medium mt-5'>
+            <label>💡 Write the topic for which you want to generate course (e.g., Python Course ,Yoga ,etc.):</label>
+            <Input placeholder={'Enter Your Topic Here'} defaultValue={userCourseInput?.topic} onChange={(e)=>handleInputChange('topic',e.target.value)}/>
+        </div>
+
+        {/*TextArea Desc */}
+        <div className='font-medium mt-5'>
+            <label>📝 Tell us more about your course ,what you want to include in the course (Optional)</label>
+            <Textarea placeholder={'Enter Your Course Description'} defaultValue={userCourseInput?.description} onChange={(e)=>handleInputChange('description',e.target.value)}/>
+        </div>
+    </div>
+  )
+}
+
+export default TopicDescription
